@@ -21,7 +21,7 @@ A Python-based command-line application for managing candidate records using JSO
 
 **Technologies:** Python, JSON, CSV, pathlib
 
-[Explore Project 01](./01-candidate-management-system/)
+[Explore Project 01](./candidate-management-system/)
 
 ## Technical Skills Demonstrated
 
@@ -31,6 +31,23 @@ A Python-based command-line application for managing candidate records using JSO
 - Exception handling and input validation
 - Working with external APIs
 - Git and GitHub
+
+### 02. CSV Data Processor
+
+**Status:** Learning project
+
+A Python application for validating, cleaning, analysing and exporting annotation records stored in CSV files.
+
+**Key features**
+- CSV data loading and validation.
+- Identification of invalid records.
+- Data cleaning and processing.
+- Statistical reporting.
+- CSV and JSON exports.
+
+**Technologies:** Python, CSV, JSON, pathlib
+
+[Explore Project 02](./CSV-Data-Processor/)
 
 *This section will be updated as new projects demonstrate additional skills.*
 
