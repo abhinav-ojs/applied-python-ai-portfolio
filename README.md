@@ -49,6 +49,25 @@ A Python application for validating, cleaning, analysing and exporting annotatio
 
 [Explore Project 02](./CSV-Data-Processor/)
 
+
+### 03. External API Data Collector
+
+**Status:** Learning project
+
+A Python application that retrieves data from an external REST API, extracts selected fields and stores the results in JSON format.
+
+**Key features**
+- HTTP GET requests.
+- API response handling.
+- Query parameter support.
+- Error handling.
+- JSON data extraction and storage.
+
+**Technologies:** Python, Requests, REST API, JSON
+
+[Explore Project 03](./External-API-Data-Collector/)
+
+
 *This section will be updated as new projects demonstrate additional skills.*
 
 ## About This Portfolio
