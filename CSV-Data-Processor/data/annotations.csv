@@ -1,0 +1,26 @@
+record_id,annotator,category,status,quality_score
+101,Amit,Image,Accepted,95
+102,Riya,Video,Accepted,88
+103,Rahul,Image,Rejected,45
+104,Neha,Text,Accepted,92
+105,Amit,Video,Accepted,79
+106,Riya,Image,Rejected,55
+107,Arjun,Text,Accepted,84
+108,Neha,Image,Accepted,91
+109,Rahul,Video,Rejected,38
+110,Amit,Text,Accepted,87
+111,Amit,Image,Accepted,abc
+112,,Video,Accepted,85
+113,Riya,Audio,Accepted,90
+114,Rahul,Text,Pending,75
+115,Neha,Image,Rejected,105
+116,Arjun,Video,Accepted,-5
+117,Meera,Text,Accepted,89.5
+118,Karan,Image,Accepted,
+119,Priya,Video,Rejected,not_available
+0,Amit,Image,Accepted,95
+-10,Riya,Text,Accepted,80
+122,Neha,Image,Accepted,95
+123,  ,Video,Accepted,70
+124,Rahul,Text,Rejected,45
+125,Amit,Image,Accepted,95
