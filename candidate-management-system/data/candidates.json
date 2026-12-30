@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "name": "Jordan Lee",
+        "domain": "Image Annotation",
+        "experience": 2,
+        "score": 76
+    },
+    {
+        "id": 2,
+        "name": "Taylor Morgan",
+        "domain": "Video Annotation",
+        "experience": 1,
+        "score": 72
+    },
+    {
+        "id": 3,
+        "name": "Casey Patel",
+        "domain": "LLM Evaluation",
+        "experience": 2,
+        "score": 89
+    },
+    {
+        "id": 4,
+        "name": "Riley Chen",
+        "domain": "Prompt Engineering",
+        "experience": 1,
+        "score": 80
+    },
+    {
+        "id": 5,
+        "name": "Morgan Davis",
+        "domain": "Web Development",
+        "experience": 2,
+        "score": 82
+    },
+    {
+        "id": 6,
+        "name": "Alex Kim",
+        "domain": "Data Annotation",
+        "experience": 1,
+        "score": 82
+    }
+]\n
