@@ -1,7 +1,6 @@
-
 from data_processor import load_dataset, process_dataset
 from reporter import generate_statistics
-from exporter import cleaned_export_csv, export_json
+from exporter import cleaned_export_csv, invalid_export_csv, export_json
 
 from pathlib import Path
 
@@ -12,16 +11,17 @@ OUTPUT_DIR = BASE_DIR / "output"
 
 def show_menu():
 
-    print("\nDATA EXPLORER")
+    print("\nCSV DATA PROCESSOR")
     print("=" * 30)
 
     print("1. Load dataset")
     print("2. Process records")
     print("3. Generate statistics")
     print("4. Export valid records")
-    print("5. Export statistics")
-    print("6. Display invalid record count")
-    print("7. Exit")
+    print("5. Export invalid records with reasons")
+    print("6. Export statistics")
+    print("7. Display invalid record count")
+    print("8. Exit")
 
     return input("\nEnter your choice: ").strip()
 
@@ -43,7 +43,11 @@ def main():
         # OPTION 1: LOAD DATASET
         if choice == "1":
 
-            records = load_dataset()
+            try:
+                records = load_dataset()
+            except (OSError, UnicodeError) as error:
+                print(f"\nCould not read the dataset: {error}")
+                continue
 
             # Reset results from previous dataset
             valid_records = None
@@ -60,7 +64,11 @@ def main():
                 print("\nPlease load the dataset first.")
 
             else:
-                valid_records, invalid_records = process_dataset(records)
+                try:
+                    valid_records, invalid_records = process_dataset(records)
+                except (KeyError, TypeError, ValueError) as error:
+                    print(f"\nCould not process the dataset: {error}")
+                    continue
 
                 # Previous statistics are now outdated
                 statistics = None
@@ -88,10 +96,7 @@ def main():
         # OPTION 4: EXPORT CLEANED RECORDS
         elif choice == "4":
 
-            if records is None:
-                print("\nPlease load the dataset first.")
-
-            elif valid_records is None:
+            if valid_records is None:
                 print("\nPlease process the dataset first.")
 
             elif not valid_records:
@@ -99,50 +104,51 @@ def main():
 
             else:
                 output_file = OUTPUT_DIR / "cleaned_records.csv"
-
                 cleaned_export_csv(valid_records, output_file)
+                print(f"\nValid records exported to: {output_file}")
 
-                print(f"\nRecords exported to: {output_file}")
-
-        # OPTION 5: EXPORT STATISTICS
+        # OPTION 5: EXPORT INVALID RECORDS AND REASONS
         elif choice == "5":
 
-            if records is None:
-                print("\nPlease load the dataset first.")
-
-            elif valid_records is None:
+            if invalid_records is None:
                 print("\nPlease process the dataset first.")
 
-            elif statistics is None:
+            elif not invalid_records:
+                print("\nThere are no invalid records to export.")
+
+            else:
+                output_file = OUTPUT_DIR / "invalid_records.csv"
+                invalid_export_csv(invalid_records, output_file)
+                print(f"\nInvalid records and validation reasons exported to: {output_file}")
+
+        # OPTION 6: EXPORT STATISTICS
+        elif choice == "6":
+
+            if statistics is None:
                 print("\nPlease generate statistics first.")
 
             else:
                 output_file = OUTPUT_DIR / "annot_stats.json"
-
                 export_json(statistics, output_file)
-
                 print(f"\nStatistics exported to: {output_file}")
 
-        # OPTION 6: DISPLAY INVALID RECORD COUNT
-        elif choice == "6":
+        # OPTION 7: DISPLAY INVALID RECORD COUNT
+        elif choice == "7":
 
-            if records is None:
-                print("\nPlease load the dataset first.")
-
-            elif invalid_records is None:
+            if invalid_records is None:
                 print("\nPlease process the dataset first.")
 
             else:
                 print(f"\nInvalid records: {len(invalid_records)}")
 
-        # OPTION 7: EXIT
-        elif choice == "7":
+        # OPTION 8: EXIT
+        elif choice == "8":
 
-            print("\nExiting Data Explorer. Goodbye!")
+            print("\nExiting CSV Data Processor. Goodbye!")
             break
 
         else:
-            print("\nInvalid choice. Enter a number between 1 and 7.")
+            print("\nInvalid choice. Enter a number between 1 and 8.")
 
 
 if __name__ == "__main__":
